@@ -24,10 +24,4 @@ Open [`prototype/index.html`](prototype/index.html) in a browser. Add an assignm
 
 The Markdown reports contain fenced `mermaid` blocks rendered on GitHub. Corresponding `.mmd` sources are in [`diagrams/`](diagrams/). Maintain both as the design evolves.
 
-## Submission setup
 
-1. Upload the **contents of this folder** to a new GitHub repository (not the outer ZIP).
-2. In `docs/milestone-3/Design_Report.md`, replace the repository placeholder with your actual GitHub link.
-3. Add the link to the PDF title page if the instructor requires it there.
-4. After committing, create the `milestone-3` Git tag/release in GitHub.
-5. Confirm the final team-contribution details and diagram rendering.
