@@ -1,27 +1,33 @@
 # StudyTrack
 
-**COMP 425 | Rafael Ramirez and Ricardo Jimenez**
+StudyTrack is a class project for COMP 425 by Rafael Ramirez and Ricardo Jimenez.
 
-StudyTrack is a student assignment organizer with a proposed AI-assisted study planner. This repository includes milestone documentation and an early browser prototype. **The Milestone 3 diagrams describe the intended system, not features that are already running.**
+We're building a simple assignment tracker for students. The idea is to have one place to keep up with coursework, due dates, and what's already finished, instead of trying to remember everything across different classes.
 
-## Run the current prototype
+## Current Version
 
-Open [`prototype/index.html`](prototype/index.html) in a browser. Add an assignment, then refresh to confirm that it remains available in the same browser via localStorage. If the browser blocks local storage on local files, use a simple local server (for example `python -m http.server 8000`) and navigate to `http://localhost:8000/prototype/`.
+Right now, you can:
+- Add assignments with a course, due date, difficulty, and estimated work time
+- Edit existing assignments
+- Mark assignments as complete or reopen them
+- Delete assignments
+- See upcoming work and dashboard counts
 
-**Working:** Assignment cards, assignment-entry form, dashboard count, same-browser persistent assignments.
+Assignments are saved in the browser, so they stay there when you refresh the page. This is still a local prototype, though, so the data isn't shared between devices.
 
-**Not built yet:** Editing, deleting, completion tracking, user authentication, cloud database/server, and AI study recommendations.
+## Running It
 
-## Milestone documents
+Download the project and open `index.html` in a web browser. Keep `index.html`, `style.css`, and `app.js` in the same folder.
 
-- [Milestone 1 proposal](docs/milestone-1/StudyTrack_Proposal.docx)
-- [Milestone 2 SRS Markdown](docs/milestone-2/SRS.md) and [Word](docs/milestone-2/SRS.docx)
-- [Milestone 3 PDF report](docs/milestone-3/Design_Report.pdf)
-- [Milestone 3 Mermaid/Markdown report](docs/milestone-3/Design_Report.md)
-- [Editable Mermaid diagram sources](diagrams/) (container, class, state, 4 sequences, ERD, deployment, AI pipeline)
+You can also open `StudyTrack_Demo.html` by itself if you just want to try the demo.
 
-## Mermaid diagrams
+## Project Files
 
-The Markdown reports contain fenced `mermaid` blocks rendered on GitHub. Corresponding `.mmd` sources are in [`diagrams/`](diagrams/). Maintain both as the design evolves.
+- `index.html` — page layout
+- `style.css` — styling
+- `app.js` — assignment features and browser storage
+- `StudyTrack_Demo.html` — single-file demo
 
+## What's Next
 
+We still need to work on user accounts, online storage, and the AI study planner. The planner is supposed to help students figure out what to work on based on deadlines and estimated workload, but it isn't part of the working demo yet.
