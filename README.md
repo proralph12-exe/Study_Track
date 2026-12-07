@@ -1,33 +1,43 @@
 # StudyTrack
 
-StudyTrack is a class project for COMP 425 by Rafael Ramirez and Ricardo Jimenez.
+StudyTrack is a COMP 425 project by Rafael Ramirez and Ricardo Jimenez. It's an assignment tracker with a study planner for students managing coursework across multiple classes.
 
-We're building a simple assignment tracker for students. The idea is to have one place to keep up with coursework, due dates, and what's already finished, instead of trying to remember everything across different classes.
+The application lets students create an account, add assignments, edit them, track completion, and see upcoming work. Assignments are saved in PostgreSQL when deployed, and each account has its own data. The study planner suggests an order and time allocation using a local model, with a deadline-first fallback when the model can't return a reliable result.
 
-## Current Version
+## Run locally
 
-Right now, you can:
-- Add assignments with a course, due date, difficulty, and estimated work time
-- Edit existing assignments
-- Mark assignments as complete or reopen them
-- Delete assignments
-- See upcoming work and dashboard counts
+You'll need Docker and Docker Compose.
 
-Assignments are saved in the browser, so they stay there when you refresh the page. This is still a local prototype, though, so the data isn't shared between devices.
+```bash
+cp .env.example .env
+# Set your own POSTGRES_PASSWORD and SESSION_SECRET in .env
+docker compose up --build
+```
 
-## Running It
+Open http://localhost:8000. To stop, run `docker compose down`. The database stays in a Docker volume.
 
-Download the project and open `index.html` in a web browser. Keep `index.html`, `style.css`, and `app.js` in the same folder.
+## Tests
 
-You can also open `StudyTrack_Demo.html` by itself if you just want to try the demo.
+```bash
+docker compose run --rm web sh scripts/test_all.sh
+```
 
-## Project Files
+The test suite covers account access, assignment management, planning, input validation and data isolation. The repository also includes browser tests, an AI evaluation, and a health-check script.
 
-- `index.html` — page layout
-- `style.css` — styling
-- `app.js` — assignment features and browser storage
-- `StudyTrack_Demo.html` — single-file demo
+## Cloud hosting
 
-## What's Next
+StudyTrack uses the same Dockerfile locally and in the cloud. Production is designed for Railway with a PostgreSQL service and HTTPS public domain. See [deployment](docs/deployment.md) for service configuration.
 
-We still need to work on user accounts, online storage, and the AI study planner. The planner is supposed to help students figure out what to work on based on deadlines and estimated workload, but it isn't part of the working demo yet.
+## Repository
+
+- `app/` – FastAPI backend, web interface, planning logic
+- `tests/` – unit, API and security tests
+- `scripts/` – test, performance and smoke utilities
+- `docs/` – specifications, design diagrams, test documentation and user guide
+- `.github/workflows/` – test and container-build pipeline
+- `Dockerfile`, `docker-compose.yml` – containers for local development
+- `railway.json` – cloud health-check and deployment settings
+
+## Documentation
+
+[Requirements](docs/requirements.md) · [Design](docs/design.md) · [AI planner](docs/ai-feature.md) · [Testing](docs/testing.md) · [Deployment](docs/deployment.md) · [User guide](docs/user-guide.md) · [Team](docs/team-process.md)

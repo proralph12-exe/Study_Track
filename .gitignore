@@ -1,9 +1,14 @@
-# OS/editor files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-node_modules/
 .env
 .env.*
-!*.example
+!.env.example
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+*.db
+*.sqlite*
+.coverage
+*.egg-info/
+.venv/
+.DS_Store
